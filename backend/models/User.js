@@ -1,11 +1,13 @@
 const mongoose = require("mongoose");
 
-const userSchema = new mongoose.Schema({
-  name: { type: String, required: true },
-  email: { type: String, required: true, unique: true },
-  mobile: { type: String, required: true },
-  password: { type: String, required: true }, // (Tip: hash with bcrypt in production)
-  joined: { type: Date, default: Date.now }
+const expenseSchema = new mongoose.Schema({
+  groupId: { type: mongoose.Schema.Types.ObjectId, ref: "Group", required: true },
+  payer: { type: String, required: true }, // user email
+  amount: { type: Number, required: true },
+  contribution: { type: Number, default: 0 },
+  description: { type: String, default: "Expense" },
+  date: { type: Date, default: Date.now }
 });
 
-module.exports = mongoose.model("User", userSchema);
+// Only define the model if it hasn't been defined yet
+module.exports = mongoose.models.Expense || mongoose.model("Expense", expenseSchema);

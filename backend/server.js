@@ -28,22 +28,6 @@ app.use("/auth", authRoutes);
 app.use("/groups", groupRoutes);
 app.use("/expenses", expenseRoutes);
 
-// ===============================
-// OPTION A: Keep frontend separate
-// Run backend on http://localhost:5000
-// Open frontend via VS Code Live Server (http://127.0.0.1:5500/index.html)
-// ===============================
-
-// ===============================
-// OPTION B: Serve frontend from Express
-// Uncomment below if you want backend + frontend together
-// ===============================
-// app.use(express.static(path.join(__dirname, "../frontend")));
-
-// app.get("*", (req, res) => {
-//   res.sendFile(path.join(__dirname, "../frontend/index.html"));
-// });
-
 // Start Server
 app.listen(PORT, () => {
   console.log(`🚀 Server running on http://localhost:${PORT}`);
